@@ -1,0 +1,21 @@
+{
+  "$schema": "Action queue item — a human action prepared by Claude, reviewed by Daniel",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "description": "Unique ID, e.g. aq-001" },
+    "created_at": { "type": "string", "format": "iso8601" },
+    "project": { "type": "string", "description": "Project name or 'studio' for studio-wide" },
+    "title": { "type": "string", "description": "Short action description" },
+    "what": { "type": "string", "description": "1-2 sentences: what to do" },
+    "content": { "type": "string", "description": "Pre-written copy-pasteable text. Ready to use as-is." },
+    "platform": { "enum": ["reddit", "hn", "twitter", "forum", "email", "lemonsqueezy", "vercel", "github", "other"] },
+    "url": { "type": "string", "description": "Where to do it (exact URL)" },
+    "why": { "type": "string", "description": "Context: why this action, why now" },
+    "priority": { "enum": ["high", "medium", "low"] },
+    "estimated_minutes": { "type": "integer" },
+    "status": { "enum": ["pending", "approved", "done", "rejected"] },
+    "resolved_at": { "type": "string", "format": "iso8601", "nullable": true },
+    "rejection_reason": { "type": "string", "nullable": true },
+    "result_url": { "type": "string", "nullable": true, "description": "URL of the posted content (filled after execution)" }
+  }
+}

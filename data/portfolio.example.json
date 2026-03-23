@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-01-01T00:00:00Z",
+  "budget": {
+    "total": 100,
+    "spent": 0
+  },
+  "totals": {
+    "mrr": 0,
+    "costs": 0,
+    "profit": 0,
+    "paid_users": 0,
+    "active_projects": 0,
+    "ideas_in_pipeline": 0,
+    "killed_projects": 0
+  },
+  "project_index": [],
+  "monthly_log": []
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "Idea — scored business idea with metadata",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "description": "e.g. idea-001" },
+    "name": { "type": "string" },
+    "created_at": { "type": "string", "format": "iso8601" },
+    "updated_at": { "type": "string", "format": "iso8601" },
+    "status": { "enum": ["draft", "scored", "validating", "promoted", "killed"] },
+    "promoted_to": { "type": "string", "nullable": true, "description": "project ID if promoted" },
+
+    "customer": {
+      "who": { "type": "string", "description": "Specific person description" },
+      "identity": { "type": "string", "description": "How they self-describe" },
+      "pain_frequency": { "enum": ["daily", "weekly", "monthly", "seasonal"] },
+      "pain_cost": { "type": "string", "description": "What the problem costs (money, time, materials)" }
+    },
+
+    "product": {
+      "one_liner": { "type": "string", "description": "[User] does [action] gets [result]" },
+      "desire_layers": {
+        "type": "array",
+        "items": { "enum": ["relief", "control", "competence", "identity"] }
+      }
+    },
+
+    "market": {
+      "congregation": {
+        "type": "array",
+        "items": {
+          "name": { "type": "string" },
+          "url": { "type": "string" },
+          "size": { "type": "string", "description": "e.g. 250K members" }
+        }
+      },
+      "alternatives": {
+        "type": "array",
+        "items": {
+          "name": { "type": "string" },
+          "price": { "type": "string" },
+          "weakness": { "type": "string" }
+        }
+      },
+      "gap": { "type": "string", "description": "What exists between free-but-bad and paid-but-overbuilt" }
+    },
+
+    "revenue": {
+      "price_annual": { "type": "number", "nullable": true },
+      "price_monthly": { "type": "number", "nullable": true },
+      "free_tier_limit": { "type": "string" },
+      "price_anchor": { "type": "string", "description": "What the alternative costs" }
+    },
+
+    "scoring": {
+      "must_haves": {
+        "congregation": { "type": "boolean" },
+        "repeated_pain": { "type": "boolean" },
+        "existing_spend": { "type": "boolean" },
+        "solo_buildable": { "type": "boolean" },
+        "no_runtime_ai": { "type": "boolean" },
+        "legal_clarity": { "type": "boolean" }
+      },
+      "scores": {
+        "pain_intensity": { "type": "integer", "min": 1, "max": 5 },
+        "price_tolerance": { "type": "integer", "min": 1, "max": 5 },
+        "distribution_ease": { "type": "integer", "min": 1, "max": 5 },
+        "competition_moat": { "type": "integer", "min": 1, "max": 5 },
+        "expansion_path": { "type": "integer", "min": 1, "max": 5 }
+      },
+      "total": { "type": "integer" },
+      "all_must_haves_pass": { "type": "boolean" }
+    },
+
+    "biggest_risk": { "type": "string" },
+    "honest_check": { "type": "string" }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "Project — active project state, metrics, and financials",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string", "description": "e.g. project-001-landlord-tracker" },
+    "from_idea": { "type": "string", "description": "e.g. idea-003" },
+    "name": { "type": "string" },
+    "slug": { "type": "string" },
+    "created_at": { "type": "string", "format": "iso8601" },
+    "updated_at": { "type": "string", "format": "iso8601" },
+
+    "status": { "enum": ["building", "pre-launch", "live", "maintenance", "killed"] },
+    "health": { "enum": ["green", "yellow", "red"] },
+    "launch_date": { "type": "string", "format": "YYYY-MM-DD", "nullable": true },
+
+    "product": {
+      "one_liner": { "type": "string" },
+      "core_workflow": { "type": "string" },
+      "primary_desire": { "enum": ["relief", "control", "competence", "identity"] },
+      "tech_stack": {
+        "type": "object",
+        "description": "key: layer name, value: { choice, cost_monthly }"
+      },
+      "repo_url": { "type": "string", "nullable": true },
+      "live_url": { "type": "string", "nullable": true }
+    },
+
+    "pricing": {
+      "free_tier_limit": { "type": "string" },
+      "annual_price": { "type": "number", "nullable": true },
+      "monthly_price": { "type": "number", "nullable": true },
+      "price_anchor": { "type": "string" },
+      "lemonsqueezy_product_id": { "type": "string", "nullable": true },
+      "checkout_url": { "type": "string", "nullable": true }
+    },
+
+    "metrics": {
+      "mrr": { "type": "number" },
+      "costs_monthly": { "type": "number" },
+      "paid_users": { "type": "integer" },
+      "free_users": { "type": "integer" },
+      "churn_rate": { "type": "number", "description": "Decimal, e.g. 0.05 for 5%" },
+      "conversion_rate": { "type": "number", "description": "paid / total registered" },
+      "arpu_annual": { "type": "number" },
+      "gross_margin": { "type": "number" }
+    },
+
+    "financials": {
+      "total_revenue": { "type": "number" },
+      "total_costs": { "type": "number" },
+      "total_profit": { "type": "number" },
+      "monthly": {
+        "type": "array",
+        "items": {
+          "month": { "type": "string", "format": "YYYY-MM" },
+          "revenue": { "type": "number" },
+          "costs": { "type": "number" },
+          "paid_users": { "type": "integer" },
+          "free_users": { "type": "integer" },
+          "churn_count": { "type": "integer" },
+          "new_signups": { "type": "integer" }
+        }
+      }
+    },
+
+    "distribution": {
+      "channels": {
+        "type": "array",
+        "items": {
+          "platform": { "type": "string" },
+          "target": { "type": "string", "description": "e.g. r/landlord" },
+          "url": { "type": "string" },
+          "warmup_status": { "enum": ["not_started", "warming", "ready"] }
+        }
+      }
+    },
+
+    "sprint": {
+      "objective": { "type": "string" },
+      "tasks": {
+        "type": "array",
+        "items": {
+          "task": { "type": "string" },
+          "size": { "enum": ["S", "M", "L"] },
+          "done": { "type": "boolean" },
+          "completed_at": { "type": "string", "nullable": true }
+        }
+      }
+    },
+
+    "kill_criteria": {
+      "description": "Auto-checked during operations sessions",
+      "zero_paying_after_30d": { "type": "boolean", "default": false },
+      "churn_above_50pct_90d": { "type": "boolean", "default": false },
+      "zero_referrals_90d": { "type": "boolean", "default": false },
+      "costs_above_30pct_revenue_2mo": { "type": "boolean", "default": false },
+      "should_kill": { "type": "boolean", "default": false }
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "Engagement entry — one per distribution post. Append-only JSONL.",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "project_id": { "type": "string" },
+    "action_id": { "type": "string", "nullable": true, "description": "Links to queue item that created this" },
+    "platform": { "enum": ["reddit", "hn", "twitter", "forum", "blog", "other"] },
+    "post_url": { "type": "string" },
+    "post_date": { "type": "string", "format": "YYYY-MM-DD" },
+    "subreddit_or_target": { "type": "string", "description": "e.g. r/landlord, BiggerPockets" },
+    "impressions": { "type": "integer", "default": 0 },
+    "upvotes": { "type": "integer", "default": 0 },
+    "comments": { "type": "integer", "default": 0 },
+    "clicks": { "type": "integer", "default": 0 },
+    "signups": { "type": "integer", "default": 0 },
+    "conversions": { "type": "integer", "default": 0 },
+    "revenue_attributed": { "type": "number", "default": 0 },
+    "notes": { "type": "string", "nullable": true },
+    "updated_at": { "type": "string", "format": "iso8601" }
+  }
+}

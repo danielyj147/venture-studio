@@ -1,0 +1,19 @@
+{
+  "$schema": "Devlog entry — append-only JSONL, one entry per build session",
+  "type": "object",
+  "properties": {
+    "timestamp": { "type": "string", "format": "iso8601" },
+    "session_type": { "enum": ["build", "operations", "distribution", "dashboard"] },
+    "objective": { "type": "string", "description": "What the session set out to do" },
+    "completed": { "type": "array", "items": { "type": "string" }, "description": "What was actually done" },
+    "blockers": { "type": "array", "items": { "type": "string" } },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "decision": { "type": "string" },
+        "reasoning": { "type": "string" }
+      }
+    },
+    "next": { "type": "string", "description": "What the next session should do" }
+  }
+}

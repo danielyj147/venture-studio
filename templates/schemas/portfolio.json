@@ -1,0 +1,42 @@
+{
+  "$schema": "Portfolio state — studio-level metrics and project index",
+  "type": "object",
+  "properties": {
+    "updated_at": { "type": "string", "format": "iso8601" },
+    "budget": {
+      "total": { "type": "number", "description": "Total budget in USD" },
+      "spent": { "type": "number", "description": "Total spent to date" }
+    },
+    "totals": {
+      "mrr": { "type": "number" },
+      "costs": { "type": "number" },
+      "profit": { "type": "number" },
+      "paid_users": { "type": "integer" },
+      "active_projects": { "type": "integer" },
+      "ideas_in_pipeline": { "type": "integer" },
+      "killed_projects": { "type": "integer" }
+    },
+    "project_index": {
+      "type": "array",
+      "description": "Quick reference to all projects. Source of truth is each project.json.",
+      "items": {
+        "id": { "type": "string", "description": "idea-NNN or project-NNN-slug" },
+        "name": { "type": "string" },
+        "status": { "enum": ["idea", "validating", "building", "live", "maintenance", "killed"] },
+        "health": { "enum": ["green", "yellow", "red"] },
+        "mrr": { "type": "number" },
+        "score": { "type": "integer", "nullable": true }
+      }
+    },
+    "monthly_log": {
+      "type": "array",
+      "items": {
+        "month": { "type": "string", "format": "YYYY-MM" },
+        "revenue": { "type": "number" },
+        "costs": { "type": "number" },
+        "profit": { "type": "number" },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}
